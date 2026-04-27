@@ -151,32 +151,4 @@ def _get_court_params_in_desired_units(
     """
     Function to convert court parameters to units of choice.
     """
-    assert court_type in ["nba", "wnba", "ncaa", "fiba"], "Invalid court type"
-    assert desired_units in ["m", "ft"], "Invalid units, Currently only 'm' and 'ft' are supported"
-
-    if desired_units == "m":
-        conversion_factor = 0.3048
-    else:
-        conversion_factor = 1.0
-
-    if court_type == "nba":
-        court_params = nba_court_parameters
-    elif court_type == "wnba":
-        court_params = wnba_court_parameters
-    elif court_type == "ncaa":
-        court_params = ncaa_court_parameters
-    elif court_type == "fiba":
-        court_params = fiba_court_parameters
-
-    new_court_params = {}
-
-    for key, value in court_params.items():
-        if "angle" not in key.split("_"):
-            if isinstance(value, list):
-                new_court_params[key] = [val * conversion_factor for val in value]
-            else:
-                new_court_params[key] = value * conversion_factor
-        else:
-            new_court_params[key] = value
-
-    return new_court_params
+    pass
